@@ -153,7 +153,7 @@ FAQ = [
  ("What does PvX mean?",
   "PvX stands for player versus everything: both player-versus-player (PvP) and player-versus-environment (PvE) gameplay."),
  ("What divisions does Avalon Initiative have?",
-  "Avalon is organized into three divisions. The Survey Corps explores and handles science-driven endeavors, the Defense Force protects the Initiative as its frontier militia, and the Logistics Division inspires."),
+  "Avalon is organized into three divisions. The Survey Corps explores and handles science-driven endeavors, the Defense Force protects the Initiative as its frontier militia, and the Logistics Division is the financial backbone of the organization, with sub-divisions for reclamation, homestead building, mining, hauling, and org support."),
  ("Is Avalon Initiative a lawful organization?",
   "Yes. Avalon Initiative is a lawful organization with paths to fit most playstyles."),
  ("What is the Avalon Initiative's mission?",
@@ -323,11 +323,33 @@ page("defense-force.html", "Defense Force", "The Avalon Initiative Defense Force
   </div>''', og="df-1", crumbs=[("Org Structure", "org-structure.html"), ("Defense Force", "defense-force.html")])
 
 # ---------------- Logistics ----------------
-page("logistics-division.html", "Logistics Division", "The Avalon Initiative Logistics Division: price and principle at its pinnacle.", "logistics", f'''
+SUBDIVS = [
+ ("Reclamation", "Salvaging",
+  "Nothing is wasted in the black. Reclamation crews recover wrecks, derelicts, and scrap from across the verse, stripping them for materials and returning their value to the Initiative's coffers."),
+ ("Homestead", "Base Building",
+  "The Initiative's mission is to settle the frontier, and Homestead lays the foundation. Its builders design, construct, and maintain the bases and outposts that give Avalon a place to call home."),
+ ("Mining", "Industry",
+  "The raw materials of the Initiative's growth come from the ground and the asteroid fields. Mining crews extract the resources that fuel industry, construction, and the Initiative's bottom line."),
+ ("Hauling", "Cargo &amp; People-Moving",
+  "Hauling keeps the Initiative moving. Its pilots carry cargo, supplies, and personnel between stations, outposts, and landing zones, making sure the right people and the right goods arrive where they are needed."),
+ ("Org Support", "Overall Support",
+  "Behind every operation stands a team keeping the Initiative running. Org Support serves the whole organization, backing every division and every member with the resources, coordination, and funding they need to carry out their missions."),
+]
+sub_cards = "".join(f'<div class="panel subdiv"><h3>{n}</h3><p class="sub-label">{l}</p><p>{d}</p></div>' for n, l, d in SUBDIVS)
+page("logistics-division.html", "Logistics Division",
+     "The Avalon Initiative Logistics Division is the financial backbone of this Star Citizen organization, with sub-divisions for reclamation, homestead building, mining, hauling, and org support.",
+     "logistics", f'''
   <div class="wrap">
-  <h1 class="page-title">Logistics Division</h1>
-  {img("logistics-1", "Logistics Division banner", "wide")}
-  <h2>Price and principle at its pinnacle</h2>
+  <figure>{img("logistics-1", "Logistics Division banner")}<figcaption>Price and principle at its pinnacle</figcaption></figure>
+  <h1 class="page-title">The Logistics Division</h1>
+  <p>Recognized as the financial backbone of the Avalon Initiative, the Logistics Division keeps the credits flowing and the colony growing. Every ship fueled, every outpost raised, and every expedition outfitted traces back to the work of its crews. Under the sponsorship of the UEE, the Logistics Division is well equipped to turn raw opportunity into the funding, materials, and infrastructure that make a free and self-sustaining colonial endeavor possible.</p>
+  <p>Whether pulling a derelict from the black, laying the foundation of a new homestead, cracking open an asteroid, or moving cargo and colonists across the verse, our members carry the Initiative's economy on their shoulders. To bring order to that work, the Division is organized into five sub-divisions, each with its own focus.</p>
+  <h2>Logistics Sub-Divisions</h2>
+  <div class="subdivs">{sub_cards}</div>
+  <figure>{img("logistics-2", "A red and black Ironclad freighter beside a station in an asteroid field")}<figcaption>A Logistics Division Ironclad</figcaption></figure>
+  <h2>Powering the Initiative</h2>
+  <p>As the Avalon Initiative grows, so will the work of the Logistics Division. Whether your passion is flying hauls, cutting through wrecks, or building the next outpost, there is a place for you here, and a path to lead within it.</p>
+  <p class="cta-row"><a class="btn btn-solid" href="{SPECTRUM}">Apply on Spectrum</a> <a class="btn" href="{DISCORD}">Join Discord</a></p>
   <p><a href="org-structure.html">Back to Org Structure &amp; Divisions</a></p>
   </div>''', og="logistics-1", crumbs=[("Org Structure", "org-structure.html"), ("Logistics Division", "logistics-division.html")])
 
